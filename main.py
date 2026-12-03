@@ -1,11 +1,13 @@
 from calculate import calculation
+from history_storage import History_storage
 from history import show_histories
 from input_handler import get_numbers
 
 
 def main():
     last_calculation = None
-    histories = []
+    data = History_storage("test.json")
+    histories = data.load()
 
     while True:
         try:
@@ -49,6 +51,7 @@ def main():
                 {"num1": num1, "num2": num2, "operation": operation, "result": result}
             )
 
+            data.save(histories)
             print(result)
 
         except ValueError as e:
